@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Notas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+        
+        .box{
+            background:rgba(255,255,255,0.03);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:24px;
+            padding:40px;
+            width:100%;
+            max-width:400px;
+            box-shadow:0 20px 40px rgba(0,0,0,0.4);
+            text-align:center;
+        }
+        
+        h2{margin-bottom:10px;font-weight:700;background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        p.desc{color:#888;font-size:0.9rem;margin-bottom:30px}
+        
+        .input-group{margin-bottom:16px;text-align:left}
+        .input-group label{display:block;margin-bottom:6px;font-size:0.85rem;color:#aaa}
+        
+        input{
+            width:100%;
+            padding:12px;
+            background:rgba(0,0,0,0.3);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:12px;
+            color:#fff;
+            font-size:1.1rem;
+            outline:none;
+        }
+        input:focus{border-color:#818cf8}
+        
+        .btn{
+            width:100%;
+            padding:14px;
+            background:linear-gradient(135deg,#818cf8,#6366f1);
+            color:#fff;
+            border:none;
+            border-radius:12px;
+            font-size:1rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+            margin-top:10px;
+        }
+        .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(99,102,241,0.3)}
+        
+        .result-card{
+            margin-top:24px;
+            padding:20px;
+            border-radius:16px;
+            display:none;
+            animation:fadeIn 0.5s ease;
+        }
+        
+        .media-txt{font-size:0.9rem;margin-bottom:4px;opacity:0.8}
+        .media-val{font-size:2.5rem;font-weight:800;margin-bottom:10px;line-height:1}
+        .status-txt{font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+        
+        .aprovado{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10b981}
+        .reprovado{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444}
+        
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)}}
+        
+        .back{position:fixed;top:20px;left:20px;color:#818cf8;text-decoration:none;font-size:0.85rem;opacity:0.7;transition:opacity 0.3s}
+        .back:hover{opacity:1}
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Voltar</a>
+    
+    <div class="box">
+        <h2>Boletim Digital</h2>
+        <p class="desc">Média necessária para aprovação: 7.0</p>
+        
+        <div class="input-group">
+            <label>Nota 1</label>
+            <input type="number" id="nota1" placeholder="0.0" step="0.1" min="0" max="10">
+        </div>
+        
+        <div class="input-group">
+            <label>Nota 2</label>
+            <input type="number" id="nota2" placeholder="0.0" step="0.1" min="0" max="10">
+        </div>
+        
+        <button class="btn" onclick="calcularMedia()">Calcular Média</button>
+        
+        <div id="resultado" class="result-card">
+            <div class="media-txt">Sua Média</div>
+            <div class="media-val" id="valorMedia">0.0</div>
+            <div class="status-txt" id="txtStatus">Status</div>
+        </div>
+    </div>
+
+    <script>
+        function calcularMedia() {
+            const n1 = parseFloat(document.getElementById('nota1').value) || 0;
+            const n2 = parseFloat(document.getElementById('nota2').value) || 0;
+            
+            const media = (n1 + n2) / 2;
+            const card = document.getElementById('resultado');
+            
+            document.getElementById('valorMedia').innerText = media.toFixed(1);
+            
+            if (media >= 7.0) {
+                card.className = 'result-card aprovado';
+                document.getElementById('txtStatus').innerText = 'Aprovado 🎉';
+            } else {
+                card.className = 'result-card reprovado';
+                document.getElementById('txtStatus').innerText = 'Reprovado 😞';
+            }
+            
+            card.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

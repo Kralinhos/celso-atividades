@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Imagens</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#e0e0e0;padding:60px 20px}
+        .container{max-width:1200px;margin:0 auto}
+        h1{text-align:center;font-size:2.5rem;font-weight:700;margin-bottom:10px;background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        p.subtitle{text-align:center;color:#888;margin-bottom:50px}
+        .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+        .card{background:rgba(255,255,255,0.03);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);transition:all 0.3s;cursor:pointer}
+        .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.5);border-color:rgba(129,140,248,0.3)}
+        .card-img{width:100%;height:250px;object-fit:cover;transition:transform 0.5s}
+        .card:hover .card-img{transform:scale(1.05)}
+        .card-info{padding:20px}
+        .card-title{font-size:1.1rem;font-weight:600;color:#fff;margin-bottom:6px}
+        .card-desc{font-size:0.85rem;color:#888}
+        .back{position:fixed;top:20px;left:20px;color:#818cf8;text-decoration:none;font-size:0.85rem;opacity:0.7;transition:opacity 0.3s;z-index:10}
+        .back:hover{opacity:1}
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Voltar</a>
+    <div class="container">
+        <h1>Galeria de Paisagens</h1>
+        <p class="subtitle">Explorando a beleza do mundo através de imagens</p>
+        
+        <div class="gallery">
+            <div class="card">
+                <img src="../assets/gallery1.png" alt="Pôr do Sol Tropical" class="card-img" onerror="this.src='https://via.placeholder.com/600x400/2a2a35/818cf8?text=Imagem+Indisponível'">
+                <div class="card-info">
+                    <h3 class="card-title">Pôr do Sol Tropical</h3>
+                    <p class="card-desc">Cores vibrantes refletidas no oceano calmo.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="../assets/gallery2.png" alt="Montanhas Nevadas" class="card-img" onerror="this.src='https://via.placeholder.com/600x400/2a2a35/818cf8?text=Imagem+Indisponível'">
+                <div class="card-info">
+                    <h3 class="card-title">Montanhas Nevadas</h3>
+                    <p class="card-desc">Lago alpino cristalino na base da montanha.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="../assets/gallery3.png" alt="Cidade à Noite" class="card-img" onerror="this.src='https://via.placeholder.com/600x400/2a2a35/818cf8?text=Imagem+Indisponível'">
+                <div class="card-info">
+                    <h3 class="card-title">Cidade à Noite</h3>
+                    <p class="card-desc">Luzes neon vibrantes iluminando a arquitetura urbana.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="../assets/gallery4.png" alt="Floresta Tropical" class="card-img" onerror="this.src='https://via.placeholder.com/600x400/2a2a35/818cf8?text=Imagem+Indisponível'">
+                <div class="card-info">
+                    <h3 class="card-title">Floresta Tropical</h3>
+                    <p class="card-desc">Raios de sol atravessando a densa vegetação verde.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="../assets/gallery5.png" alt="Campo de Lavandas" class="card-img" onerror="this.src='https://via.placeholder.com/600x400/2a2a35/818cf8?text=Imagem+Indisponível'">
+                <div class="card-info">
+                    <h3 class="card-title">Campo de Lavandas</h3>
+                    <p class="card-desc">Cores púrpuras se estendendo até o horizonte ao entardecer.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531366936337-7759a60714b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Aurora Boreal" class="card-img">
+                <div class="card-info">
+                    <h3 class="card-title">Aurora Boreal</h3>
+                    <p class="card-desc">Luzes dançantes no céu noturno estrelado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato com Validação</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+        
+        .form-box{
+            background:rgba(255,255,255,0.03);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:24px;
+            padding:40px;
+            width:100%;
+            max-width:450px;
+            box-shadow:0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        h2{margin-bottom:8px;font-weight:600;color:#fff}
+        p.desc{color:#888;font-size:0.9rem;margin-bottom:24px}
+        
+        .input-group{margin-bottom:20px}
+        .input-group label{display:block;margin-bottom:8px;font-size:0.85rem;color:#aaa}
+        
+        input, textarea{
+            width:100%;
+            padding:12px 16px;
+            background:rgba(0,0,0,0.2);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:12px;
+            color:#fff;
+            font-family:'Inter',sans-serif;
+            font-size:0.9rem;
+            outline:none;
+            transition:border-color 0.3s;
+        }
+        textarea{resize:vertical;min-height:100px}
+        
+        input:focus, textarea:focus{border-color:#818cf8}
+        input.error, textarea.error{border-color:#ef4444}
+        
+        .error-msg{
+            color:#ef4444;
+            font-size:0.8rem;
+            margin-top:6px;
+            display:none;
+        }
+        
+        .btn-submit{
+            width:100%;
+            padding:14px;
+            background:linear-gradient(135deg,#818cf8,#6366f1);
+            color:#fff;
+            border:none;
+            border-radius:12px;
+            font-size:1rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+        }
+        .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(99,102,241,0.3)}
+        
+        .success-msg{
+            background:rgba(16,185,129,0.1);
+            border:1px solid rgba(16,185,129,0.3);
+            color:#10b981;
+            padding:16px;
+            border-radius:12px;
+            margin-top:20px;
+            text-align:center;
+            display:none;
+        }
+        
+        .back{position:fixed;top:20px;left:20px;color:#818cf8;text-decoration:none;font-size:0.85rem;opacity:0.7;transition:opacity 0.3s}
+        .back:hover{opacity:1}
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Voltar</a>
+    
+    <div class="form-box">
+        <h2>Fale Conosco</h2>
+        <p class="desc">Envie sua mensagem e responderemos em breve.</p>
+        
+        <form id="contactForm" onsubmit="validarFormulario(event)">
+            <div class="input-group">
+                <label>Nome Completo</label>
+                <input type="text" id="nome" placeholder="Seu nome">
+                <div class="error-msg" id="erro-nome">Por favor, preencha seu nome.</div>
+            </div>
+            
+            <div class="input-group">
+                <label>E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com">
+                <div class="error-msg" id="erro-email">Por favor, insira um e-mail válido.</div>
+            </div>
+            
+            <div class="input-group">
+                <label>Mensagem</label>
+                <textarea id="mensagem" placeholder="Como podemos ajudar?"></textarea>
+                <div class="error-msg" id="erro-mensagem">A mensagem não pode estar vazia.</div>
+            </div>
+            
+            <button type="submit" class="btn-submit">Enviar Mensagem</button>
+        </form>
+        
+        <div class="success-msg" id="sucesso">
+            ✅ Mensagem enviada com sucesso!
+        </div>
+    </div>
+
+    <script>
+        function validarFormulario(e) {
+            e.preventDefault();
+            let valido = true;
+            
+            const nome = document.getElementById('nome');
+            const email = document.getElementById('email');
+            const mensagem = document.getElementById('mensagem');
+            
+            // Resetar erros
+            document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('input, textarea').forEach(el => el.classList.remove('error'));
+            document.getElementById('sucesso').style.display = 'none';
+            
+            // Validar Nome
+            if(nome.value.trim() === '') {
+                document.getElementById('erro-nome').style.display = 'block';
+                nome.classList.add('error');
+                valido = false;
+            }
+            
+            // Validar E-mail
+            if(email.value.trim() === '' || !email.value.includes('@')) {
+                document.getElementById('erro-email').style.display = 'block';
+                email.classList.add('error');
+                valido = false;
+            }
+            
+            // Validar Mensagem
+            if(mensagem.value.trim() === '') {
+                document.getElementById('erro-mensagem').style.display = 'block';
+                mensagem.classList.add('error');
+                valido = false;
+            }
+            
+            if(valido) {
+                document.getElementById('sucesso').style.display = 'block';
+                document.getElementById('contactForm').reset();
+            }
+        }
+    </script>
+</body>
+</html>

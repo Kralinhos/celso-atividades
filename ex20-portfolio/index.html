@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Gil - Portfólio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',sans-serif;background:#050505;color:#e0e0e0;line-height:1.6}
+        
+        /* Header & Nav */
+        header{
+            background:rgba(5,5,5,0.8);
+            backdrop-filter:blur(15px);
+            border-bottom:1px solid rgba(255,255,255,0.05);
+            position:fixed;top:0;width:100%;z-index:1000;
+        }
+        nav{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px}
+        .logo{font-size:1.5rem;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-1px}
+        .logo span{color:#818cf8}
+        .nav-links{display:flex;gap:30px;list-style:none}
+        .nav-links a{color:#aaa;text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.3s}
+        .nav-links a:hover{color:#fff}
+        
+        /* Hero Section */
+        .hero{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            padding:100px 20px 0;
+            background:radial-gradient(circle at center, rgba(129,140,248,0.1) 0%, transparent 60%);
+        }
+        .hero-content{max-width:800px}
+        .badge{display:inline-block;padding:8px 16px;background:rgba(129,140,248,0.1);color:#818cf8;border-radius:30px;font-size:0.85rem;font-weight:600;margin-bottom:24px;border:1px solid rgba(129,140,248,0.2)}
+        .hero h1{font-size:4rem;font-weight:800;line-height:1.1;margin-bottom:24px;color:#fff}
+        .hero h1 span{background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero p{font-size:1.2rem;color:#888;margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto}
+        .btn-primary{display:inline-block;padding:16px 32px;background:linear-gradient(135deg,#818cf8,#6366f1);color:#fff;border-radius:12px;text-decoration:none;font-weight:600;transition:all 0.3s;border:none;cursor:pointer}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(99,102,241,0.4)}
+        
+        /* Sections */
+        section{padding:100px 20px;max-width:1200px;margin:0 auto}
+        .section-title{font-size:2.5rem;font-weight:700;margin-bottom:60px;text-align:center;color:#fff}
+        
+        /* Projects */
+        .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:30px}
+        .project-card{
+            background:rgba(255,255,255,0.02);
+            border:1px solid rgba(255,255,255,0.05);
+            border-radius:24px;
+            padding:30px;
+            transition:all 0.3s;
+        }
+        .project-card:hover{transform:translateY(-10px);background:rgba(255,255,255,0.04);border-color:rgba(129,140,248,0.3)}
+        .project-icon{width:60px;height:60px;background:linear-gradient(135deg,rgba(129,140,248,0.2),rgba(192,132,252,0.2));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:24px;color:#c084fc}
+        .project-title{font-size:1.4rem;font-weight:600;margin-bottom:12px;color:#fff}
+        .project-desc{color:#888;font-size:0.95rem;margin-bottom:24px}
+        .tech-tags{display:flex;gap:10px}
+        .tech-tag{padding:6px 12px;background:rgba(255,255,255,0.05);border-radius:8px;font-size:0.75rem;font-weight:600;color:#aaa}
+        
+        /* Contact */
+        .contact-container{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:30px;padding:60px;max-width:700px;margin:0 auto}
+        .form-group{margin-bottom:24px}
+        .form-group input, .form-group textarea{width:100%;padding:16px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:#fff;font-family:'Inter',sans-serif;font-size:1rem;outline:none;transition:border-color 0.3s}
+        .form-group input:focus, .form-group textarea:focus{border-color:#818cf8}
+        .form-group textarea{min-height:150px;resize:vertical}
+        
+        /* Footer */
+        footer{text-align:center;padding:40px;border-top:1px solid rgba(255,255,255,0.05);color:#555;font-size:0.9rem}
+
+        .back-nav{position:fixed;bottom:20px;left:20px;background:rgba(129,140,248,0.2);padding:10px 20px;border-radius:20px;color:#818cf8;text-decoration:none;font-size:0.85rem;z-index:2000;border:1px solid rgba(129,140,248,0.3);backdrop-filter:blur(5px)}
+
+        @media(max-width:768px){
+            .hero h1{font-size:2.5rem}
+            .nav-links{display:none} /* Simplificação pro mobile */
+            .contact-container{padding:30px}
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-nav">← Voltar às Atividades</a>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">Carlos<span>Gil</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre Mim</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="badge">Disponível para Projetos</div>
+            <h1>Transformando Ideias em <br><span>Experiências Digitais</span></h1>
+            <p>Olá, sou Carlos Gil. Desenvolvedor Web e apaixonado por criar interfaces bonitas, dinâmicas e funcionais.</p>
+            <a href="#projetos" class="btn-primary">Ver Meus Trabalhos</a>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2 class="section-title">Sobre Mim</h2>
+        <div style="text-align:center;max-width:700px;margin:0 auto;color:#aaa;font-size:1.1rem;line-height:1.8">
+            <p>Sou um entusiasta da tecnologia, com um amor especial por desenvolvimento frontend, jogos e música. Acredito que o design e a programação andam de mãos dadas para criar produtos que as pessoas amam usar.</p>
+            <br>
+            <p>Tenho dedicado meu tempo a aprimorar minhas habilidades em HTML, CSS e JavaScript, construindo projetos práticos e focados em UI/UX moderna.</p>
+        </div>
+    </section>
+
+    <section id="projetos">
+        <h2 class="section-title">Projetos Recentes</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-icon">📱</div>
+                <h3 class="project-title">E-Commerce App</h3>
+                <p class="project-desc">Interface completa para uma loja virtual com carrinho de compras interativo e layout responsivo.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">HTML5</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+            </div>
+            
+            <div class="project-card">
+                <div class="project-icon">🎵</div>
+                <h3 class="project-title">Music Player Web</h3>
+                <p class="project-desc">Reprodutor de música online com controles de áudio, playlists dinâmicas e design minimalista.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">Web Audio API</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🎮</div>
+                <h3 class="project-title">Dashboard Gamer</h3>
+                <p class="project-desc">Painel analítico para estatísticas de jogos com gráficos interativos e tema escuro moderno.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">CSS Grid</span>
+                    <span class="tech-tag">Chart.js</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2 class="section-title">Vamos Conversar?</h2>
+        <div class="contact-container">
+            <form onsubmit="enviarMensagem(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Qual o seu nome?" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Como posso te ajudar?" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Carlos Gil. Desenvolvido com muita paixão por código e design.</p>
+    </footer>
+
+    <script>
+        function enviarMensagem(e) {
+            e.preventDefault();
+            alert("Muito obrigado pelo contato! (Este é um formulário de demonstração)");
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

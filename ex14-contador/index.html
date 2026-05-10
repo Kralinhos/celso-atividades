@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+        
+        .counter-box{
+            background:rgba(255,255,255,0.03);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:24px;
+            padding:50px 40px;
+            text-align:center;
+            box-shadow:0 20px 40px rgba(0,0,0,0.4);
+            max-width:400px;
+            width:100%;
+        }
+        
+        h2{margin-bottom:30px;font-weight:600;color:#818cf8;text-transform:uppercase;letter-spacing:2px;font-size:0.9rem}
+        
+        .number{
+            font-size:6rem;
+            font-weight:800;
+            line-height:1;
+            margin-bottom:40px;
+            background:linear-gradient(135deg,#fff,#a5b4fc);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        
+        .controls{display:flex;justify-content:center;gap:15px}
+        
+        .btn{
+            padding:12px 24px;
+            border:none;
+            border-radius:12px;
+            font-size:1rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.2s;
+            color:#fff;
+        }
+        .btn:hover{transform:translateY(-2px)}
+        .btn:active{transform:translateY(0)}
+        
+        .btn-dec{background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.3);color:#fca5a5}
+        .btn-dec:hover{background:rgba(239,68,68,0.3)}
+        
+        .btn-reset{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2)}
+        .btn-reset:hover{background:rgba(255,255,255,0.2)}
+        
+        .btn-inc{background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.3);color:#6ee7b7}
+        .btn-inc:hover{background:rgba(16,185,129,0.3)}
+        
+        .back{position:fixed;top:20px;left:20px;color:#818cf8;text-decoration:none;font-size:0.85rem;opacity:0.7;transition:opacity 0.3s}
+        .back:hover{opacity:1}
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Voltar</a>
+    
+    <div class="counter-box">
+        <h2>Contador Interativo</h2>
+        
+        <div class="number" id="valor">0</div>
+        
+        <div class="controls">
+            <button class="btn btn-dec" onclick="alterar(-1)">- Diminuir</button>
+            <button class="btn btn-reset" onclick="zerar()">Zerar</button>
+            <button class="btn btn-inc" onclick="alterar(1)">+ Aumentar</button>
+        </div>
+    </div>
+
+    <script>
+        let contador = 0;
+        const display = document.getElementById('valor');
+
+        function atualizarCor() {
+            if (contador > 0) display.style.background = 'linear-gradient(135deg, #10b981, #34d399)';
+            else if (contador < 0) display.style.background = 'linear-gradient(135deg, #ef4444, #f87171)';
+            else display.style.background = 'linear-gradient(135deg, #fff, #a5b4fc)';
+            
+            display.style.webkitBackgroundClip = 'text';
+            display.style.webkitTextFillColor = 'transparent';
+        }
+
+        function alterar(valor) {
+            contador += valor;
+            display.innerText = contador;
+            atualizarCor();
+        }
+
+        function zerar() {
+            contador = 0;
+            display.innerText = contador;
+            atualizarCor();
+        }
+    </script>
+</body>
+</html>

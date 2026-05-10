@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades - Carlos Gil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            padding: 60px 20px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            margin-bottom: 8px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: #a0a0b0;
+            position: relative;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #818cf8, #c084fc);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(129,140,248,0.3);
+            background: rgba(255,255,255,0.06);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .card:hover::before { opacity: 1; }
+        .card-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+        .card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #f0f0f5;
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: 0.85rem;
+            color: #888;
+            line-height: 1.5;
+        }
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 12px;
+            margin-right: 4px;
+        }
+        .tag-html { background: rgba(239,68,68,0.15); color: #f87171; }
+        .tag-css { background: rgba(59,130,246,0.15); color: #60a5fa; }
+        .tag-js { background: rgba(234,179,8,0.15); color: #facc15; }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #555;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>📚 Atividades Web</h1>
+        <p>Carlos Gil — 20 Exercícios de HTML, CSS e JavaScript</p>
+    </div>
+    <div class="container">
+        <div class="grid">
+            <a class="card" href="ex01-pagina-pessoal/index.html">
+                <div class="card-number">01</div>
+                <h3>Página Pessoal</h3>
+                <p>Página com nome, foto, biografia, habilidades e redes sociais.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex02-empresa/index.html">
+                <div class="card-number">02</div>
+                <h3>Empresa Fictícia</h3>
+                <p>Apresentação com cabeçalho, menu, sobre, serviços e rodapé.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex03-cadastro/index.html">
+                <div class="card-number">03</div>
+                <h3>Formulário de Cadastro</h3>
+                <p>Campos de nome, e-mail, telefone, senha e botão de envio.</p>
+                <span class="tag tag-html">HTML</span>
+            </a>
+            <a class="card" href="ex04-cadastro-css/index.html">
+                <div class="card-number">04</div>
+                <h3>Cadastro Estilizado</h3>
+                <p>Formulário com cores, bordas arredondadas e efeito hover.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex05-login/index.html">
+                <div class="card-number">05</div>
+                <h3>Página de Login</h3>
+                <p>Login com e-mail, senha, botão entrar e "Esqueci minha senha".</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex06-galeria/index.html">
+                <div class="card-number">06</div>
+                <h3>Galeria de Imagens</h3>
+                <p>Galeria com cards responsivos organizados em grid.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex07-menu/index.html">
+                <div class="card-number">07</div>
+                <h3>Menu de Navegação</h3>
+                <p>Menu horizontal com links para as seções do site.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex08-produtos/index.html">
+                <div class="card-number">08</div>
+                <h3>Página de Produtos</h3>
+                <p>Cards com imagem, nome, descrição, preço e botão comprar.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex09-tabela/index.html">
+                <div class="card-number">09</div>
+                <h3>Tabela de Alunos</h3>
+                <p>Tabela com nome, matrícula, curso e nota final.</p>
+                <span class="tag tag-html">HTML</span>
+            </a>
+            <a class="card" href="ex10-tabela-css/index.html">
+                <div class="card-number">10</div>
+                <h3>Tabela Estilizada</h3>
+                <p>Tabela com cores alternadas, bordas e cabeçalho destacado.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex11-calculadora/index.html">
+                <div class="card-number">11</div>
+                <h3>Calculadora</h3>
+                <p>Calculadora simples para somar dois números.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+            <a class="card" href="ex12-idade/index.html">
+                <div class="card-number">12</div>
+                <h3>Verificador de Idade</h3>
+                <p>Informa se o usuário é maior ou menor de idade.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+            <a class="card" href="ex13-cor-fundo/index.html">
+                <div class="card-number">13</div>
+                <h3>Cor de Fundo</h3>
+                <p>Botão que altera a cor de fundo da página.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+            <a class="card" href="ex14-contador/index.html">
+                <div class="card-number">14</div>
+                <h3>Contador</h3>
+                <p>Contador com botões para aumentar, diminuir e zerar.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+            <a class="card" href="ex15-contato/index.html">
+                <div class="card-number">15</div>
+                <h3>Formulário de Contato</h3>
+                <p>Formulário com validação de campos obrigatórios.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+            <a class="card" href="ex16-tarefas/index.html">
+                <div class="card-number">16</div>
+                <h3>Lista de Tarefas</h3>
+                <p>Adicionar e exibir tarefas em uma lista dinâmica.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+            <a class="card" href="ex17-notas/index.html">
+                <div class="card-number">17</div>
+                <h3>Sistema de Notas</h3>
+                <p>Calcula a média e informa aprovação ou reprovação.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+            <a class="card" href="ex18-tema/index.html">
+                <div class="card-number">18</div>
+                <h3>Tema Claro/Escuro</h3>
+                <p>Alternar entre tema claro e escuro com um botão.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+            <a class="card" href="ex19-responsivo/index.html">
+                <div class="card-number">19</div>
+                <h3>Página Responsiva</h3>
+                <p>Layout adaptado para celular, tablet e desktop.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span>
+            </a>
+            <a class="card" href="ex20-portfolio/index.html">
+                <div class="card-number">20</div>
+                <h3>Portfólio Completo</h3>
+                <p>Menu, apresentação, projetos, contato e interações.</p>
+                <span class="tag tag-html">HTML</span><span class="tag tag-css">CSS</span><span class="tag tag-js">JS</span>
+            </a>
+        </div>
+    </div>
+    <footer>
+        <p>© 2026 Carlos Gil — Atividades de Desenvolvimento Web</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+        
+        .todo-app{
+            background:rgba(255,255,255,0.03);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:24px;
+            padding:40px;
+            width:100%;
+            max-width:500px;
+            box-shadow:0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        h2{margin-bottom:24px;font-weight:600;text-align:center;color:#fff}
+        
+        .input-row{display:flex;gap:10px;margin-bottom:30px}
+        
+        input[type="text"]{
+            flex:1;
+            padding:14px 16px;
+            background:rgba(0,0,0,0.2);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:12px;
+            color:#fff;
+            font-family:'Inter',sans-serif;
+            font-size:0.95rem;
+            outline:none;
+        }
+        input[type="text"]:focus{border-color:#818cf8}
+        
+        .btn-add{
+            padding:0 24px;
+            background:linear-gradient(135deg,#818cf8,#6366f1);
+            color:#fff;
+            border:none;
+            border-radius:12px;
+            font-weight:600;
+            cursor:pointer;
+            transition:transform 0.2s;
+        }
+        .btn-add:hover{transform:translateY(-2px)}
+        
+        ul{list-style:none}
+        
+        li{
+            background:rgba(255,255,255,0.05);
+            padding:16px;
+            border-radius:12px;
+            margin-bottom:10px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            transition:all 0.3s;
+            animation:slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn{ from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
+        
+        .task-text{font-size:0.95rem;word-break:break-word}
+        
+        .btn-delete{
+            background:rgba(239,68,68,0.1);
+            color:#ef4444;
+            border:none;
+            padding:8px 12px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:0.8rem;
+            transition:all 0.2s;
+            flex-shrink:0;
+            margin-left:15px;
+        }
+        .btn-delete:hover{background:rgba(239,68,68,0.2)}
+        
+        .empty-msg{text-align:center;color:#888;font-size:0.9rem;margin-top:20px;display:none}
+        
+        .back{position:fixed;top:20px;left:20px;color:#818cf8;text-decoration:none;font-size:0.85rem;opacity:0.7;transition:opacity 0.3s}
+        .back:hover{opacity:1}
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Voltar</a>
+    
+    <div class="todo-app">
+        <h2>Minhas Tarefas</h2>
+        
+        <div class="input-row">
+            <input type="text" id="novaTarefa" placeholder="O que precisa ser feito?" onkeypress="handleKeyPress(event)">
+            <button class="btn-add" onclick="adicionarTarefa()">Adicionar</button>
+        </div>
+        
+        <ul id="listaTarefas">
+            <!-- Tarefas entram aqui -->
+        </ul>
+        <p class="empty-msg" id="msgVazia">Nenhuma tarefa pendente. Você está livre! 🎉</p>
+    </div>
+
+    <script>
+        const input = document.getElementById('novaTarefa');
+        const lista = document.getElementById('listaTarefas');
+        const msgVazia = document.getElementById('msgVazia');
+        
+        function verificarLista() {
+            if(lista.children.length === 0) msgVazia.style.display = 'block';
+            else msgVazia.style.display = 'none';
+        }
+        
+        function handleKeyPress(e) {
+            if(e.key === 'Enter') adicionarTarefa();
+        }
+
+        function adicionarTarefa() {
+            const texto = input.value.trim();
+            if(texto === '') return;
+            
+            const li = document.createElement('li');
+            
+            const span = document.createElement('span');
+            span.className = 'task-text';
+            span.innerText = texto;
+            
+            const btn = document.createElement('button');
+            btn.className = 'btn-delete';
+            btn.innerText = 'Excluir';
+            btn.onclick = function() {
+                li.style.opacity = '0';
+                li.style.transform = 'translateX(20px)';
+                setTimeout(() => {
+                    li.remove();
+                    verificarLista();
+                }, 300);
+            };
+            
+            li.appendChild(span);
+            li.appendChild(btn);
+            lista.appendChild(li);
+            
+            input.value = '';
+            verificarLista();
+        }
+        
+        // Exibir mensagem inicial se vazio
+        verificarLista();
+    </script>
+</body>
+</html>

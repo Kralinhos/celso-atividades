@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de Produtos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#e0e0e0;padding:60px 20px}
+        .container{max-width:1200px;margin:0 auto}
+        h1{text-align:center;font-size:2.5rem;font-weight:700;margin-bottom:50px;background:linear-gradient(135deg,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        
+        .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+        
+        .card{
+            background:rgba(255,255,255,0.03);
+            border-radius:20px;
+            overflow:hidden;
+            border:1px solid rgba(255,255,255,0.08);
+            transition:all 0.3s;
+            display:flex;
+            flex-direction:column;
+        }
+        .card:hover{
+            transform:translateY(-10px);
+            box-shadow:0 20px 40px rgba(0,0,0,0.5);
+            border-color:rgba(129,140,248,0.3);
+        }
+        
+        .card-img-container{
+            background:rgba(255,255,255,0.05);
+            padding:30px;
+            text-align:center;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            height:220px;
+        }
+        .card-img-container img{
+            max-width:100%;
+            max-height:100%;
+            transition:transform 0.3s;
+        }
+        .card:hover .card-img-container img{transform:scale(1.1)}
+        
+        .card-info{padding:24px;flex:1;display:flex;flex-direction:column}
+        .product-name{font-size:1.2rem;font-weight:600;margin-bottom:8px;color:#fff}
+        .product-desc{font-size:0.9rem;color:#888;margin-bottom:20px;flex:1}
+        
+        .price-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+        .price{font-size:1.5rem;font-weight:700;color:#c084fc}
+        
+        .btn-buy{
+            width:100%;
+            padding:12px;
+            background:linear-gradient(135deg,#818cf8,#6366f1);
+            color:#fff;
+            border:none;
+            border-radius:10px;
+            font-size:1rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+        }
+        .btn-buy:hover{box-shadow:0 8px 20px rgba(99,102,241,0.4)}
+        
+        .back{position:fixed;top:20px;left:20px;color:#818cf8;text-decoration:none;font-size:0.85rem;opacity:0.7;transition:opacity 0.3s;z-index:10}
+        .back:hover{opacity:1}
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Voltar</a>
+    <div class="container">
+        <h1>Produtos em Destaque</h1>
+        
+        <div class="products">
+            <!-- Produto 1 -->
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://pngimg.com/uploads/headphones/headphones_PNG101919.png" alt="Headphone">
+                </div>
+                <div class="card-info">
+                    <h3 class="product-name">Headphone Pro Max</h3>
+                    <p class="product-desc">Cancelamento de ruído ativo, áudio espacial e bateria com duração de até 40 horas.</p>
+                    <div class="price-row">
+                        <span class="price">R$ 1.299</span>
+                    </div>
+                    <button class="btn-buy">Comprar</button>
+                </div>
+            </div>
+            
+            <!-- Produto 2 -->
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://pngimg.com/uploads/smartwatch/smartwatch_PNG62.png" alt="Smartwatch">
+                </div>
+                <div class="card-info">
+                    <h3 class="product-name">Smartwatch Elite</h3>
+                    <p class="product-desc">Monitoramento de saúde em tempo real, resistência à água e tela AMOLED brilhante.</p>
+                    <div class="price-row">
+                        <span class="price">R$ 899</span>
+                    </div>
+                    <button class="btn-buy">Comprar</button>
+                </div>
+            </div>
+            
+            <!-- Produto 3 -->
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://pngimg.com/uploads/keyboard/keyboard_PNG5856.png" alt="Teclado Mecânico">
+                </div>
+                <div class="card-info">
+                    <h3 class="product-name">Teclado Mecânico RGB</h3>
+                    <p class="product-desc">Switches mecânicos de alta precisão, iluminação RGB personalizável e design compacto.</p>
+                    <div class="price-row">
+                        <span class="price">R$ 450</span>
+                    </div>
+                    <button class="btn-buy">Comprar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

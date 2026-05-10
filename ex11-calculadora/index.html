@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Simples</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#0a0a0f;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+        
+        .calc-box{
+            background:rgba(255,255,255,0.03);
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:24px;
+            padding:40px;
+            width:100%;
+            max-width:350px;
+            box-shadow:0 20px 40px rgba(0,0,0,0.4);
+            text-align:center;
+        }
+        
+        h2{margin-bottom:24px;font-weight:600;color:#fff}
+        
+        .input-group{margin-bottom:15px;text-align:left}
+        .input-group label{display:block;margin-bottom:6px;font-size:0.85rem;color:#aaa}
+        .input-group input{
+            width:100%;
+            padding:12px;
+            background:rgba(0,0,0,0.3);
+            border:1px solid rgba(255,255,255,0.1);
+            border-radius:10px;
+            color:#fff;
+            font-size:1.1rem;
+            outline:none;
+        }
+        .input-group input:focus{border-color:#818cf8}
+        
+        .btn{
+            width:100%;
+            padding:14px;
+            background:linear-gradient(135deg,#818cf8,#6366f1);
+            color:#fff;
+            border:none;
+            border-radius:12px;
+            font-size:1rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+            margin-top:10px;
+        }
+        .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(99,102,241,0.3)}
+        
+        .result{
+            margin-top:24px;
+            padding:20px;
+            background:rgba(129,140,248,0.1);
+            border-radius:12px;
+            border:1px solid rgba(129,140,248,0.2);
+            font-size:1.5rem;
+            font-weight:700;
+            color:#a5b4fc;
+        }
+        
+        .back{position:fixed;top:20px;left:20px;color:#818cf8;text-decoration:none;font-size:0.85rem;opacity:0.7;transition:opacity 0.3s}
+        .back:hover{opacity:1}
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back">← Voltar</a>
+    
+    <div class="calc-box">
+        <h2>Calculadora de Soma</h2>
+        
+        <div class="input-group">
+            <label>Primeiro Número</label>
+            <input type="number" id="num1" placeholder="0">
+        </div>
+        
+        <div class="input-group">
+            <label>Segundo Número</label>
+            <input type="number" id="num2" placeholder="0">
+        </div>
+        
+        <button class="btn" onclick="somar()">Calcular Soma</button>
+        
+        <div class="result" id="resultado">0</div>
+    </div>
+
+    <script>
+        function somar() {
+            const num1 = parseFloat(document.getElementById('num1').value) || 0;
+            const num2 = parseFloat(document.getElementById('num2').value) || 0;
+            const soma = num1 + num2;
+            document.getElementById('resultado').innerText = soma;
+        }
+    </script>
+</body>
+</html>

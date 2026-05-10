@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alternador de Tema</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        
+        :root{
+            /* Variáveis Tema Claro */
+            --bg-color:#f0f2f5;
+            --text-color:#1e293b;
+            --card-bg:#ffffff;
+            --card-border:#e2e8f0;
+            --btn-bg:#3b82f6;
+            --btn-text:#ffffff;
+            --accent:#818cf8;
+        }
+
+        [data-theme="dark"]{
+            /* Variáveis Tema Escuro */
+            --bg-color:#0f172a;
+            --text-color:#f8fafc;
+            --card-bg:#1e293b;
+            --card-border:#334155;
+            --btn-bg:#818cf8;
+            --btn-text:#ffffff;
+            --accent:#c084fc;
+        }
+
+        body{
+            font-family:'Inter',sans-serif;
+            background-color:var(--bg-color);
+            color:var(--text-color);
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            transition:all 0.4s ease;
+        }
+        
+        .container{
+            background-color:var(--card-bg);
+            border:1px solid var(--card-border);
+            border-radius:24px;
+            padding:50px;
+            text-align:center;
+            max-width:500px;
+            width:100%;
+            box-shadow:0 20px 40px rgba(0,0,0,0.1);
+            transition:all 0.4s ease;
+        }
+
+        [data-theme="dark"] .container{
+            box-shadow:0 20px 40px rgba(0,0,0,0.4);
+        }
+        
+        .icon{
+            font-size:3rem;
+            margin-bottom:20px;
+            display:inline-block;
+            transition:transform 0.5s ease;
+        }
+
+        h1{
+            font-size:2rem;
+            margin-bottom:15px;
+            font-weight:700;
+        }
+
+        p{
+            font-size:1.05rem;
+            line-height:1.6;
+            margin-bottom:30px;
+            opacity:0.8;
+        }
+
+        .btn-toggle{
+            padding:14px 30px;
+            border-radius:30px;
+            border:none;
+            background-color:var(--btn-bg);
+            color:var(--btn-text);
+            font-size:1rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+        }
+
+        .btn-toggle:hover{
+            transform:translateY(-2px);
+            box-shadow:0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .back{
+            position:fixed;
+            top:20px;
+            left:20px;
+            color:var(--accent);
+            text-decoration:none;
+            font-size:0.85rem;
+            opacity:0.7;
+            transition:opacity 0.3s;
+        }
+        .back:hover{opacity:1}
+    </style>
+</head>
+<body data-theme="light">
+    <a href="../index.html" class="back">← Voltar</a>
+    
+    <div class="container">
+        <span class="icon" id="themeIcon">☀️</span>
+        <h1 id="title">Tema Claro</h1>
+        <p id="desc">Você está visualizando a página com o tema claro ativado. O design é limpo, com fundo branco e texto escuro para fácil leitura durante o dia.</p>
+        
+        <button class="btn-toggle" onclick="toggleTheme()">
+            Alternar Tema
+        </button>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            
+            const icon = document.getElementById('themeIcon');
+            const title = document.getElementById('title');
+            const desc = document.getElementById('desc');
+
+            if (currentTheme === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                icon.innerText = '🌙';
+                icon.style.transform = 'rotate(360deg)';
+                title.innerText = 'Tema Escuro';
+                desc.innerText = 'Você está visualizando a página com o tema escuro ativado. Perfeito para ambientes com pouca luz, reduzindo o cansaço visual e economizando bateria.';
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.innerText = '☀️';
+                icon.style.transform = 'rotate(0deg)';
+                title.innerText = 'Tema Claro';
+                desc.innerText = 'Você está visualizando a página com o tema claro ativado. O design é limpo, com fundo branco e texto escuro para fácil leitura durante o dia.';
+            }
+        }
+    </script>
+</body>
+</html>
